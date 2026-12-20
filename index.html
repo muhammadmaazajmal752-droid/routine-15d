@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15-Day Routine</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #1e293b;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+      color: #e2e8f0;
+    }
+    p.sub {
+      font-size: 13px;
+      color: #94a3b8;
+      margin: 0 0 20px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .check-group {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #1e293b;
+      margin: 0;
+      cursor: pointer;
+    }
+    .check-item:last-child {
+      border-bottom: none;
+    }
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      accent-color: #3b82f6;
+    }
+    button {
+      width: 100%;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    #status {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #4ade80;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>15-Day Routine</h1>
+    <p class="sub">Apna din select kar ke status update karo.</p>
+
+    <form id="routineForm">
+      <input type="hidden" name="access_key" value="138a6d24-1270-4fd6-b623-5bfee487b295" />
+      <input type="hidden" name="subject" value="15-Day Routine Update" />
+
+      <label for="day">Day Select Karo (1 - 15)</label>
+      <select id="day" name="Day" required>
+        <option value="Day 1">Day 1</option>
+        <option value="Day 2">Day 2</option>
+        <option value="Day 3">Day 3</option>
+        <option value="Day 4">Day 4</option>
+        <option value="Day 5">Day 5</option>
+        <option value="Day 6">Day 6</option>
+        <option value="Day 7">Day 7</option>
+        <option value="Day 8">Day 8</option>
+        <option value="Day 9">Day 9</option>
+        <option value="Day 10">Day 10</option>
+        <option value="Day 11">Day 11</option>
+        <option value="Day 12">Day 12</option>
+        <option value="Day 13">Day 13</option>
+        <option value="Day 14">Day 14</option>
+        <option value="Day 15">Day 15</option>
+      </select>
+
+      <label>Aaj Ka Checklist</label>
+      <div class="check-group">
+        <label class="check-item"><span>Nastha</span><input type="checkbox" name="Nastha" value="Done" /></label>
+        <label class="check-item"><span>Ayatul Kursi (Jatay Hue)</span><input type="checkbox" name="Ayatul Kursi (Jatay Hue)" value="Done" /></label>
+        <label class="check-item"><span>University Mein Kuch Khaya</span><input type="checkbox" name="University Mein Kuch Khaya" value="Done" /></label>
+        <label class="check-item"><span>Wapsi Par Ayatul Kursi</span><input type="checkbox" name="Wapsi Par Ayatul Kursi" value="Done" /></label>
+        <label class="check-item"><span>Aa Kar Khana</span><input type="checkbox" name="Aa Kar Khana" value="Done" /></label>
+        <label class="check-item"><span>Tabiyat</span><input type="checkbox" name="Tabiyat" value="Done" /></label>
+        <label class="check-item"><span>Sakat Tak Hajat</span><input type="checkbox" name="Sakat Tak Hajat" value="Done" /></label>
+        <label class="check-item"><span>Sala Tak Toba</span><input type="checkbox" name="Sala Tak Toba" value="Done" /></label>
+        <label class="check-item"><span>Tahajjud</span><input type="checkbox" name="Tahajjud" value="Done" /></label>
+        <label class="check-item"><span>Everything Is OK</span><input type="checkbox" name="Everything Is OK" value="Done" /></label>
+      </div>
+
+      <label for="note">Extra Note / Time (Optional)</label>
+      <textarea id="note" name="Note" rows="2" placeholder="Agar kuch likhna ho..."></textarea>
+
+      <button type="submit">Submit Update</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const ITEMS = [
+      "Nastha",
+      "Ayatul Kursi (Jatay Hue)",
+      "University Mein Kuch Khaya",
+      "Wapsi Par Ayatul Kursi",
+      "Aa Kar Khana",
+      "Tabiyat",
+      "Sakat Tak Hajat",
+      "Sala Tak Toba",
+      "Tahajjud",
+      "Everything Is OK"
+    ];
+    const form = document.getElementById("routineForm");
+    const statusEl = document.getElementById("status");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.style.color = "#94a3b8";
+      statusEl.textContent = "Sending...";
+      const formData = new FormData(form);
+      ITEMS.forEach((name) => { if (!formData.has(name)) formData.append(name, "Pending"); });
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.style.color = "#4ade80";
+          statusEl.textContent = "Update save ho gaya ✓";
+          form.reset();
+        } else {
+          statusEl.style.color = "#f87171";
+          statusEl.textContent = "Error: dubara try karo.";
+        }
+      } catch {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Internet ya connection error.";
+      }
+    });
+  </script>
+</body>
+</html>
